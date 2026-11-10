@@ -62,8 +62,10 @@ have an ``if`` condition, ``effects`` and a ``goto``; with no ``goto`` the conve
    :widths: 30 70
 
    * - Conditions (``if``)
-     - ``flag``, ``quest_stage``, ``has_item``, ``gold_at_least``, combined with ``all``,
-       ``any`` and ``not``. The server also offers the flag ``festival:akitu`` while the Mesopotamian New Year is on
+     - ``flag``, ``quest_stage``, ``has_item``, ``gold_at_least``, ``visited`` (a node of the same
+       dialogue the player has already reached), combined with ``all``, ``any`` and ``not``. The server remembers
+       every node a character has seen (``player_dialogue_visits``) and marks an answer that leads to a seen node
+       as ``seen``; the client greys it out, but it can still be chosen. The server also offers the flag ``festival:akitu`` while the Mesopotamian New Year is on
        (the first new moon after the spring equinox and the eleven days after it, counted from the sky, never stored).
    * - Effects
      - ``give_item``, ``take_item``, ``gold``, ``set_flag``, ``set_stage``, ``once``,

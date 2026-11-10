@@ -307,6 +307,11 @@ pins ``players.movement_sequence`` at the maximum and the character can never
 move again. Death is permanent, so there is no way back. Bound the accepted
 sequence to a window around the current value.
 
+**Fixed on 9 November 2026.** ``movement.rs`` ``walk`` refuses a sequence more than
+``MAX_SEQUENCE_JUMP`` (1 000 000, a day of moves at ten a second) ahead of the last accepted one,
+with 400 and no change; ``a_move_sequence_cannot_pin_the_counter`` sends 2^63-1, 1 000 001 and
+5 000 000 000, then ordinary moves and one long jump inside the window.
+
 B-04 -- federation hardening gaps (P3, small)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -337,6 +342,19 @@ agreed.
 
 V-02 -- the client has no post-processing at all (P1, small)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. note::
+
+   **Checked 9 Nov 2026, partly wrong.** The environment that ``planet_sky.gd``
+   loads (``assets/kenney/basic-scene/scenes/main-environment.tres``) already sets
+   ``tonemap_mode = 2`` (filmic), SSAO, glow and adjustments; the search below only
+   looked in ``scripts/``. A trial with AgX (``tonemap_mode = 4``) on the Uruk street
+   and quarter shots at pinned noon looked greyer, not better, and was not kept.
+   What is still missing is exposure calibration, reflections and SSIL, measured
+   against the cinematic stills. The pinned-sun Uruk tests (``uruk_ground_look.gd``,
+   ``uruk_aerial.gd``) had been silently shooting at the real clock's night, because
+   their hand-made solar document lacks the moon fields ``apply_solar`` now requires;
+   fixed the same day.
 
 Nowhere in ``ishtaria-client/scripts/`` do ``tonemap``, ``ssao``, ``ssil``,
 ``sdfgi``, ``glow_`` or ``adjustment_`` appear, and there is no
@@ -461,6 +479,12 @@ looks identical to one that is absent. Measure on ``walk:3:8``.
 
 V-05 -- the game is effectively silent (P1, medium)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. note::
+
+   **9 Nov 2026, started.** Footsteps (grass, one per stride), axe and pickaxe
+   swings use Kenney Impact Sounds and RPG Audio (``interface_audio.gd``). Wind, water,
+   animals and crowds are still missing; the two packs contain no ambience.
 
 ``ishtaria-client/assets/`` contains **four** sound files, all interface
 clicks. The only ``AudioStreamPlayer3D`` in the client is the sky-ship easter
@@ -597,6 +621,16 @@ pickaxe so the loop has a renewable input.
 This is also a **hard prerequisite** for closing shops at night (see
 ``H-06a``).
 
+**Fixed on 9 November 2026** (migration ``0073_stone_tools.sql``). ``stone_axe`` and
+``stone_pickaxe`` are crafted from three stones with no tool and no station
+(``etc/recipes.json``), work for one point a swing (half the iron tools') and last 40
+uses. A character with an empty hand can also work a small rock bare-handed, one point a
+swing (``bare_points`` in ``etc/resources.json``, answered as tool ``hands``): that is the
+way back for someone who lost both tools and carries no stone. Trees still need a tool.
+The client mines by hand only when the hand and the pack hold no axe or pickaxe, otherwise
+``E`` still sits (``main.gd`` ``_mines_by_hand``). Tested over the API
+(``a_character_without_tools_can_start_again_with_stone``); not seen in a played session.
+
 H-02 -- the crafting tree consumes nothing (P2, small)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -720,6 +754,22 @@ light. Lamps already exist and burn only after dark
 ``_flicker_lamps``). A schedule that empties the streets and lets the fires
 die is the authentic picture, not a regression to be brightened away.
 
+**First step done on 9 November 2026 (crowd only).** A wanderer may carry ``sleeps: true``
+(``Movement.sleeps``, ``story/walking.rs``, ``story/world.rs`` ``assign_doors``). The target of each
+walking slot is its house door while the sun is down at its place and a spot near its home otherwise,
+so dusk and dawn are ordinary walks, nothing is stored and the determinism is kept. The door is one of
+the nearest twelve houses of the disk's ``buildings`` within 80 m, taken by a hash of the character's
+id. The Day and Night spells are handled: the slot's night flag is computed from the shifted solar clock
+and is part of the cache key, so a cached walk is never read for the other half of the day. A resident
+whose whole route lies at its door is left out of ``/world/objects``. The 24 wandering crowd characters of
+Uruk (``npcs/crowd.yaml``) are marked. So are the families of the hunter's village (68 characters, not its elders)
+and of every generated settlement: their home is a doorstep, so a character tagged ``doorstep`` goes in at its own
+place instead of searching for a house (``doorstep_door``). Merchants, craftsmen and quest
+characters (knocking at doors) are still to do, and the shops stay open until ``H-01``'s tools have been
+seen in play. Covered by unit tests of ``route`` (night, day, shifted clock, dusk, dawn, determinism) and of
+``assign_doors``; the client's handling of a character that drops out of the list, and the look of a street
+at night, were not seen.
+
 Cheapest first step: 97 of Uruk's 189 characters share the single
 ``crowd_passersby`` dialogue. They have no story role, so giving them
 schedules first has the largest visible effect and no risk to any quest.
@@ -829,6 +879,12 @@ The main storyline therefore has no reward of any kind. This is the clearest
 reason the game does not cohere: the survival and economy game runs alongside
 the story rather than through it. Giving a handful of key stages material
 consequences is a pure data change.
+
+**Started on 9 November 2026.** Four milestones of the epic now pay gold once per character
+(``once`` effects in the Gilgamesh disk): the hunter finds Enkidu (25), Šamḫat presents Enkidu to
+Gilgamesh (25), Humbaba is defeated (50) and the Bull of Heaven is defeated (50). Gold only, so that
+it does not depend on the period catalogue of ``H-03``; items, standing and the other quests are still
+to do. The amounts are a first guess against the 100 starting coins and were not play-tested.
 
 O-02 -- player choices have no consequences (P1, medium)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1015,6 +1071,11 @@ O-11 -- documentation contradicts itself (P2, small)
      - "The strip is 8-bit"
      - the shipped raster is ``P5 7200 3600 65535``
 
+**Status on 9 November 2026:** every row of this table is corrected except where noted:
+``roadmap.rst``, ADR 0017, ``WORLD.md``, ``repositories.rst`` and ``architecture/story.rst``
+already agree with the code, and the root ``AGENTS.md`` no longer says that the quest log
+and the ``reach`` trigger are missing. The last paragraph below still stands.
+
 No decision record covers anything added after ADR 0021 -- trails, vehicles,
 sky flyovers, quest checkpoints, disk rivers, the festival flag, easter eggs,
 swimming and drowning -- nor, and this matters most for the weakest area of
@@ -1025,6 +1086,15 @@ Technical
 
 T-01 -- the recommended way to play is probably broken (P0, medium)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. note::
+
+   **Decided by the project owner, 10 Nov 2026:** the size of the web client (308 MB) is
+   left as it is, because loading is to become progressive. Progressive loading does not
+   exist yet: today the browser still fetches the whole export before the game starts, so
+   the "first load takes a moment" on the portal stays true until it is built. Open work:
+   design it (content packs fetched on first use, for example ``assets/zeroad/structures``
+   and ``assets/quaternius``), then measure the first-load size.
 
 The website makes the browser the primary route ("play now, no install", "we
 recommend playing in the browser"). Yet:
@@ -1300,9 +1370,12 @@ T-09 -- transaction and data details (P2/P3, small)
 * ``trade.rs:438-444`` -- after a failed swap the transaction is dropped and
   the next statement runs on ``state.pool``, that is possibly a **different**
   connection, which will block on the row lock the first still holds. With
-  ``max_connections(10)`` that is a latent hazard.
+  ``max_connections(10)`` that is a latent hazard. **Fixed on 9 November 2026**:
+  the transaction is rolled back explicitly before the reset.
 * ``trade.rs:221-228`` -- ``cancel`` runs with no transaction, no lock and no
-  liveness check.
+  liveness check. **Reviewed on 9 November 2026 and left as it is:** it is one
+  ``DELETE`` statement, which waits for the row lock of a running swap and is
+  atomic by itself, so there is no state a transaction would protect.
 * ``shops.rs:406-416`` with ``durability.rs:6-8`` -- durability is one column
   per **stack**, so merging a worn item into a fresh stack launders its wear,
   and the reverse spreads it.
