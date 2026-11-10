@@ -1,3 +1,9 @@
+ishtaria-docs (0.3.0) unstable; urgency=medium
+
+  * Dialogue conditions: visited; audit notes of November 2026.
+
+ -- Vítězslav Dvořák <cybervitexus@gmail.com>  Tue, 10 Nov 2026 12:38:13 +0100
+
 ishtaria-docs (0.2.0) unstable; urgency=medium
 
   * Quests and NPCs: where and when a character stands; datadisk fields
