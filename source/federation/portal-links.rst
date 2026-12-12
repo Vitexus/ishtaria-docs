@@ -6,6 +6,9 @@ Decision: :doc:`../decisions/0009-portal-share-links`. Message formats are defin
 ``ishtaria-protocol``: ``server-info``, ``portal-link``, ``portal-link-request`` and
 ``portal-unlink``.
 
+A character inside an interior (:doc:`../decisions/0022-interiors`) cannot build, use or contribute to a portal;
+portals and travel tickets work only on the planet's surface.
+
 Building a portal
 -----------------
 

@@ -126,6 +126,14 @@ the nearest trader. Gold enters the world only through merchants' purchases, sto
 loot. There is no auction house yet (**planned**). Ships are items sold by shipwrights;
 sailing is **planned**.
 
+Doors and interiors
+-------------------
+
+Some buildings can be entered (**planned**; the tutorial disk's Guest House already carries the data). Walk to the door,
+press ``E``: the screen fades and you appear in a room of its own, in front of the door you came through. Everyone in the
+same room meets there; people outside do not see you. A locked door opens only if you carry its key, and the server
+checks that. Portals work only outside. Leave through the door you came in by.
+
 Social
 ------
 

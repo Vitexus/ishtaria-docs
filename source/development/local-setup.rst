@@ -9,7 +9,7 @@ Prerequisites
 
 * Debian or Ubuntu on x86-64 (the only supported platform).
 * Rust (stable), PostgreSQL with a role that may create databases, Python 3 with ``PyYAML`` and
-  ``jsonschema``, and for the client Godot 4.5 (``godot4``) with the matching Linux export
+  ``jsonschema``, and for the client Godot 4.8 (``godot4``) with the matching Linux export
   templates when you build packages.
 * The workspace is **several repositories side by side**, not one Cargo workspace:
 

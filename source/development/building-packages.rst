@@ -18,7 +18,7 @@ Rust (server, worldgen)
    pipeline but not the official Debian archive.
 
 Client
-   Needs a Godot 4.5 binary and Linux export templates. Run
+   Needs a Godot 4.8 binary and Linux export templates. Run
    ``tools/fetch-godot.sh`` first or set ``GODOT=/path/to/godot``.
 
 Documentation

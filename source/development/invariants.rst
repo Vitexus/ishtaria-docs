@@ -22,6 +22,10 @@ Authority and trust
   (``survival::lock_alive``). Economy changes are atomic under concurrent requests: check
   ownership, non-negative balances and overflow, and make a repeated request harmless.
 
+* **A character is in exactly one cell** (the planet surface or one interior), stored by the server (**planned**, ADR 0022). A door
+  request names only the door; the server checks range and lock and decides where the character appears. Portals and travel
+  tickets work only outside.
+
 Persistence
 -----------
 

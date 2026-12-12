@@ -4,6 +4,14 @@ Server
 The server (``ishtaria-server``, AGPL-3.0) is authoritative: clients send
 intentions, the server decides outcomes.
 
+Interiors (**planned**)
+-----------------------
+
+A datadisk room is a cell of its own, not an H3 cell of the planet. The server will keep a character's cell, walk it with the
+swept capsule against the room's collision mesh, filter players, characters and chat by cell and move a character through a
+door in one transaction (``POST /players/me/door/use``, range 3 m, lock checked by the server). See
+:doc:`../decisions/0022-interiors`.
+
 Sharding by cells
 -----------------
 

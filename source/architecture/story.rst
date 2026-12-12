@@ -120,6 +120,22 @@ clear of walls, gravestones and characters, the first time a character needs a p
 characters stay where they are. The Endland disk makes the old graveyard the spawn point, next to Faust,
 so a new character wakes up as in the story's opening. Without such a place the usual safe spawn is used.
 
+Interiors
+---------
+
+A building of a disk can have rooms inside (:doc:`../decisions/0022-interiors`). Each room is a *cell* of its own
+(``interiors/*.yaml``: a glTF model, ambient and up to 16 lights, music, reverb, doors) with no planet, sky or sun.
+Doors are **paired**: an outside door (``structure.door`` of a place, or ``door`` of a ``buildings`` item) and an inside door
+(``doors`` of an interior) name each other in ``to``, and an interior door may lead to another interior. A character arrives
+1 m in front of the door it came through. ``requires`` (any condition, such as ``has_item``) locks a door. A character with
+``interior:`` stands inside a cell and cannot walk. The format is in ``DATADISK-SPEC.md`` and
+``datadisk.schema.json``; ``validate_datadisk.py`` checks the pairs, models, music and text keys. The tutorial disk's Guest
+House shows all of it.
+
+**Status:** the format, validator and the tutorial example exist. The server (stored cell, ``POST /players/me/door/use``,
+walking inside, visibility by cell) and the client (fade, lights, camera) are **planned**; until they land a server ignores
+interiors and the building is only a building.
+
 Not yet
 -------
 

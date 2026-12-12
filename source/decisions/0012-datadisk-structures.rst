@@ -36,7 +36,7 @@ Consequences
 * The model stands at the terrain height at its ``ground_m`` point; on uneven ground the rest of the building may
   float a little or sink. Models should carry a foundation below their ground plane. With ``at_sea: true`` the
   radial height is mean sea level (0 m), matching generated harbour props.
-* Only characters are walked by the mesh, not animals; there are no doors, interiors or destruction.
+* Only characters are walked by the mesh, not animals; there is no destruction. Doors and interiors are added by :doc:`0022-interiors`.
 * Walking by the mesh happens only within reach of a building (its bounding radius and 4 m); elsewhere movement is
   unchanged. A building of a datadisk is a large mesh and is a cost for every client in range, hence the size limit.
 

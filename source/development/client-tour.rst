@@ -1,7 +1,7 @@
 Tour of the client code
 =======================
 
-``ishtaria-client`` is a Godot 4.5 project that builds almost all of its interface in code. There is one
+``ishtaria-client`` is a Godot 4.8 project that builds almost all of its interface in code. There is one
 scene (``scenes/main.tscn``); ``scripts/main.gd`` creates every node, wires the signals and handles input.
 
 Principles

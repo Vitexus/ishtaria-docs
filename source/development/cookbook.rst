@@ -123,6 +123,22 @@ Add a window or a key to the client
 #. A ``tests/<name>.gd`` script and a ``make test-<name>`` target; text keys in ``client.csv``.
 #. Look at the result with your own eyes.
 
+Add an interior to a datadisk
+-----------------------------
+
+Format and example: ``ishtaria-protocol/DATADISK-SPEC.md`` (Interiors) and the tutorial disk's Guest House.
+
+#. Model the outside and the room as ``.glb`` files below ``media/models/`` (metres, +Y up, at most 4 MiB each; an interior's
+   origin is the middle of its floor at y = 0). ``ishtaria-datadisk-tutorial/tools/build_guest_house.py`` builds simple ones with
+   Blender.
+#. Give the place's ``structure`` a ``door: {id, to, at, yaw_deg}``.
+#. Describe the room in ``interiors/<name>.yaml``: ``doors`` with the partner id in ``to``, lights, ambient, music, reverb.
+   Both doors must name each other.
+#. Add ``interior: <id>`` to a character that should stand inside; lock a door with ``requires``.
+#. Text keys in every language; add ``interiors`` to the disk's ``debian/rules`` copy line and ``make stage``.
+#. ``python3 ../ishtaria-protocol/tests/validate_datadisk.py .`` and look at the result in the client once it supports
+   interiors (**planned**, ADR 0022).
+
 Add an NPC or a quest
 ---------------------
 

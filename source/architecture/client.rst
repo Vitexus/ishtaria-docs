@@ -21,6 +21,13 @@ Terrain
 * Server sends only deltas for visible cells.
 * Local modifications (digging, building) use a voxel/SDF layer on top.
 
+Interiors (**planned**)
+-----------------------
+
+On a door answer the client fades out, hides the planet, sky and surface, loads the room's model from ``/story/media``, builds
+its lights and ambient (no sun), plays the room's music with its reverb, and fades in. Leaving reverses it. Stale answers are
+discarded as for server changes (connection generation). See :doc:`../decisions/0022-interiors`.
+
 Avatar
 ------
 

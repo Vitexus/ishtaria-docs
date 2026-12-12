@@ -37,6 +37,10 @@ byte-exact retrieval. This finite preview is not the full procedural planet.
 Accounts, the ledger, cell deltas and object storage remain unimplemented.
 Schema changes must be added as new migrations, not edits to applied files.
 
+Interiors (**planned**, ADR 0022): a character's cell and position inside it, and the exterior position it returns to, are
+stored with the character in a new migration (not yet written); a character is in exactly one cell. Rooms themselves are
+datadisk data and store nothing.
+
 Economy ledger
 --------------
 

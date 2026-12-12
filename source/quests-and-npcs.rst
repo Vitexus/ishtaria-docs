@@ -141,6 +141,10 @@ A character stands at its ``place``. Two optional fields change that:
   civilized Enkidu out of Uruk until Šamḫat has brought him.
 * ``lift_m``: metres above the ground at which a character without a walk stands, such as the goddess and her priests on the top
   platform of the stepped tower of Ishtar, whose stairs a player climbs.
+* ``interior``: the id of an interior (``interiors/*.yaml``) the character stands in instead of at its place outside. It is seen
+  only by players in that room and cannot walk. A door can be locked with ``requires`` (for example ``has_item: key``) and a key
+  handed out once by a dialogue effect (``once`` with ``give_item``); the tutorial disk's innkeeper does both
+  (:doc:`decisions/0022-interiors`).
 
 What a character knows follows the story: a character speaks of an event only once the player has got there (a branch on the
 quest stages), and before that gives an answer without it, so that no dialogue spoils what is still to come.

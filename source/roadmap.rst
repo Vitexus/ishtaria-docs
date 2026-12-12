@@ -19,6 +19,8 @@ code still disagree. M1 is done. Parts of M2 (day and night,
 animals) and M3 (inventories, merchants, exchanges between players) exist, but the seasons, the
 cell-level ecosystem, player-made currencies and the double-entry ledger are still open, as are M4
 to M7 in their full scope. The newest open work is listed in M7a to M9.
+Interiors behind load doors (ADR 0022) are started: the datadisk format, its validator and a tutorial example exist,
+the server and client are still to be written.
 
 Milestones
 ----------
