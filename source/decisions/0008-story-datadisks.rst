@@ -31,7 +31,8 @@ Decision
 * The disks a world uses are chosen **when the world is generated** (the
   ``ishtaria-admin`` map dialog shows one checkbox per installed disk) and are part of
   the world: the content hash of each disk is pinned the first time the server loads
-  it, and a changed disk is refused instead of silently used.
+  it, and a changed disk is refused instead of silently used. Spoken lines and 3D models
+  (``.glb``) are presentation and stay outside the hash.
 * **Places** are placed deterministically from the world seed and persisted as anchors;
   they never move. Requirements (biome, height, slope, distance to other places) are
   honoured; a place that cannot be placed stops the story with a clear error.

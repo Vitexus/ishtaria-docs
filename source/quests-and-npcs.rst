@@ -170,4 +170,6 @@ Writing a datadisk
    (``ishtaria-admin`` or ``ishtaria-server-init <seed> <size> <id>``).
 
 A disk's version and content hash are pinned to the world; **changing a disk means generating
-a new world**.
+a new world**. Spoken lines and 3D models (``.glb``) are not part of the hash: they can be
+repaired or added for an existing world, and walking meshes are read from the installed files
+at every server start.

@@ -73,7 +73,8 @@ Running a world with a story datadisk
 
 Datadisks are installed to ``/usr/share/ishtaria/datadisks/<id>/`` and chosen **when the
 world is generated**; a disk's version and content hash are pinned to the world, so changing
-or upgrading a disk means generating a new world. The example below creates the Gilgamesh
+or upgrading a disk means generating a new world (a change of only its spoken lines or 3D
+models does not). The example below creates the Gilgamesh
 world (an empty database is required; the server never replaces an imported world):
 
 .. code-block:: sh
